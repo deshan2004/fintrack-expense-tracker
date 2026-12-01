@@ -111,20 +111,21 @@ export function App() {
   }
 
   return (
-    <div className="relative flex min-h-screen flex-col overflow-x-hidden bg-gradient-to-br from-indigo-100/90 via-slate-100 to-violet-100/90 text-slate-900">
-      {/* Richer ambient backdrop so frosted glass cards visibly pop */}
+    <div className="relative flex min-h-screen flex-col overflow-x-hidden bg-gradient-to-br from-indigo-100 via-sky-50 to-purple-100 text-slate-900">
+      {/* Vibrant ambient mesh behind frosted glass surfaces */}
       <div
         aria-hidden="true"
         className="pointer-events-none fixed inset-0 overflow-hidden"
       >
-        <div className="absolute -top-28 -left-24 h-96 w-96 rounded-full bg-indigo-300/50 blur-3xl" />
-        <div className="absolute top-1/4 -right-24 h-[28rem] w-[28rem] rounded-full bg-violet-300/45 blur-3xl" />
-        <div className="absolute -bottom-24 left-1/3 h-80 w-80 rounded-full bg-sky-200/50 blur-3xl" />
+        <div className="absolute -top-24 -left-20 h-[26rem] w-[26rem] rounded-full bg-indigo-400/40 blur-3xl" />
+        <div className="absolute top-1/4 -right-20 h-[28rem] w-[28rem] rounded-full bg-violet-400/35 blur-3xl" />
+        <div className="absolute -bottom-24 left-1/4 h-96 w-96 rounded-full bg-cyan-300/40 blur-3xl" />
+        <div className="absolute right-1/4 bottom-1/4 h-72 w-72 rounded-full bg-fuchsia-300/25 blur-3xl" />
       </div>
 
       {/* Top Floating Glass Header */}
       <div className="sticky top-0 z-30 px-3.5 pt-3.5 sm:px-6 sm:pt-5">
-        <header className="mx-auto flex max-w-5xl items-center justify-between gap-3 rounded-2xl border border-white/70 bg-white/60 px-4 py-3 shadow-lg shadow-indigo-950/5 ring-1 ring-slate-900/5 backdrop-blur-2xl sm:px-6">
+        <header className="mx-auto flex max-w-5xl items-center justify-between gap-3 rounded-2xl border border-white/60 bg-white/40 px-4 py-3 shadow-[0_8px_32px_rgba(31,38,135,0.08),inset_0_1px_0_rgba(255,255,255,0.8)] backdrop-blur-2xl backdrop-saturate-150 sm:px-6">
           <div className="flex items-center gap-3">
             <FinTrackLogo className="h-10 w-10 shrink-0 shadow-xs" />
             <div>
@@ -208,7 +209,7 @@ export function App() {
       </main>
 
       {/* Glass Footer */}
-      <footer className="relative border-t border-white/70 bg-white/45 backdrop-blur-xl">
+      <footer className="relative border-t border-white/60 bg-white/35 backdrop-blur-2xl backdrop-saturate-150">
         <div className="mx-auto flex max-w-5xl items-center justify-center px-3.5 py-4 text-xs text-slate-500 sm:px-6">
           <p className="font-medium text-slate-600">
             &copy; {new Date().getFullYear()} FinTrack &middot; Personal Expense Ledger

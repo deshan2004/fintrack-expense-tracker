@@ -47,7 +47,7 @@ export function ExpenseSummary({
   return (
     <section
       aria-label="Expense summary"
-      className="rounded-2xl border border-white/70 bg-white/55 p-5 shadow-lg shadow-indigo-950/5 ring-1 ring-slate-900/5 backdrop-blur-2xl sm:p-6"
+      className="rounded-2xl border border-white/60 bg-white/35 p-5 shadow-[0_8px_32px_rgba(31,38,135,0.08),inset_0_1px_0_rgba(255,255,255,0.8)] backdrop-blur-2xl backdrop-saturate-150 sm:p-6"
     >
       <div className="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
         <div>
@@ -151,8 +151,8 @@ export function ExpenseSummary({
                     onClick={() => handleCategoryClick(item.category)}
                     className={`inline-flex items-center gap-2 rounded-full border px-2.5 py-1 text-xs backdrop-blur-md transition-all duration-150 focus:ring-2 focus:ring-indigo-500 focus:outline-none active:scale-95 ${
                       isSelected
-                        ? 'border-indigo-300/80 bg-indigo-500/15 text-indigo-900 shadow-xs ring-1 ring-indigo-500/25'
-                        : 'border-white/80 bg-white/55 text-slate-600 shadow-xs ring-1 ring-slate-900/5 hover:bg-white/85'
+                        ? 'border-indigo-300/80 bg-indigo-500/20 text-indigo-950 shadow-xs ring-1 ring-indigo-500/25'
+                        : 'border-white/65 bg-white/40 text-slate-700 shadow-xs hover:bg-white/65'
                     }`}
                   >
                     <span

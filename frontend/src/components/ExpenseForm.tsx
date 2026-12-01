@@ -77,7 +77,7 @@ export function ExpenseForm({ onSubmit, isSubmitting }: ExpenseFormProps) {
   return (
     <section
       aria-label="Add expense"
-      className="rounded-2xl border border-white/70 bg-white/55 p-5 shadow-lg shadow-indigo-950/5 ring-1 ring-slate-900/5 backdrop-blur-2xl sm:p-6"
+      className="rounded-2xl border border-white/60 bg-white/35 p-5 shadow-[0_8px_32px_rgba(31,38,135,0.08),inset_0_1px_0_rgba(255,255,255,0.8)] backdrop-blur-2xl backdrop-saturate-150 sm:p-6"
     >
       <h2 className="text-base font-semibold text-slate-900">Add expense</h2>
       <p className="mt-0.5 text-sm text-slate-500">Record a new transaction.</p>
@@ -102,11 +102,11 @@ export function ExpenseForm({ onSubmit, isSubmitting }: ExpenseFormProps) {
             disabled={isSubmitting}
             aria-invalid={Boolean(errors.title)}
             aria-describedby={errors.title ? 'expense-title-error' : undefined}
-            className={`mt-1.5 block w-full rounded-xl border px-3.5 py-2.5 text-sm text-slate-900 placeholder:text-slate-400 focus:outline-none focus:ring-2 ${
+            className={`mt-1.5 block w-full rounded-xl border bg-white/50 px-3.5 py-2.5 text-sm text-slate-900 backdrop-blur-md placeholder:text-slate-400 transition-colors focus:bg-white/80 focus:outline-none focus:ring-2 ${
               errors.title
                 ? 'border-red-300 focus:border-red-500 focus:ring-red-100'
-                : 'border-slate-200 focus:border-indigo-600 focus:ring-indigo-100'
-            } disabled:cursor-not-allowed disabled:bg-slate-50 disabled:text-slate-500`}
+                : 'border-white/65 focus:border-indigo-500 focus:ring-indigo-100'
+            } disabled:cursor-not-allowed disabled:bg-slate-50/50 disabled:text-slate-500`}
           />
           {errors.title && (
             <p
@@ -127,13 +127,13 @@ export function ExpenseForm({ onSubmit, isSubmitting }: ExpenseFormProps) {
             Amount
           </label>
           <div
-            className={`mt-1.5 flex overflow-hidden rounded-xl border focus-within:ring-2 ${
+            className={`mt-1.5 flex overflow-hidden rounded-xl border bg-white/50 backdrop-blur-md transition-colors focus-within:bg-white/80 focus-within:ring-2 ${
               errors.amount
                 ? 'border-red-300 focus-within:border-red-500 focus-within:ring-red-100'
-                : 'border-slate-200 focus-within:border-indigo-600 focus-within:ring-indigo-100'
+                : 'border-white/65 focus-within:border-indigo-500 focus-within:ring-indigo-100'
             }`}
           >
-            <span className="inline-flex items-center border-r border-slate-200 bg-slate-50 px-3 text-sm font-medium text-slate-500 select-none">
+            <span className="inline-flex items-center border-r border-white/60 bg-white/40 px-3 text-sm font-medium text-slate-600 select-none">
               Rs.
             </span>
             <input
@@ -151,7 +151,7 @@ export function ExpenseForm({ onSubmit, isSubmitting }: ExpenseFormProps) {
               disabled={isSubmitting}
               aria-invalid={Boolean(errors.amount)}
               aria-describedby={errors.amount ? 'expense-amount-error' : undefined}
-              className="block w-full bg-white px-3.5 py-2.5 text-sm text-slate-900 tabular-nums placeholder:text-slate-400 focus:outline-none disabled:cursor-not-allowed disabled:bg-slate-50 disabled:text-slate-500"
+              className="block w-full bg-transparent px-3.5 py-2.5 text-sm text-slate-900 tabular-nums placeholder:text-slate-400 focus:outline-none disabled:cursor-not-allowed disabled:text-slate-500"
             />
           </div>
           {errors.amount && (
@@ -209,7 +209,7 @@ export function ExpenseForm({ onSubmit, isSubmitting }: ExpenseFormProps) {
               disabled={isSubmitting}
               aria-invalid={Boolean(errors.category)}
               aria-describedby={errors.category ? 'expense-category-error' : undefined}
-              className="block w-full rounded-xl border border-slate-200 bg-white py-2.5 pr-3.5 pl-10 text-sm text-slate-900 focus:border-indigo-600 focus:ring-2 focus:ring-indigo-100 focus:outline-none disabled:cursor-not-allowed disabled:bg-slate-50 disabled:text-slate-500"
+              className="block w-full rounded-xl border border-white/65 bg-white/50 py-2.5 pr-3.5 pl-10 text-sm text-slate-900 backdrop-blur-md transition-colors focus:border-indigo-500 focus:bg-white/80 focus:ring-2 focus:ring-indigo-100 focus:outline-none disabled:cursor-not-allowed disabled:bg-slate-50/50 disabled:text-slate-500"
             >
               {EXPENSE_CATEGORIES.map((cat) => (
                 <option key={cat} value={cat}>

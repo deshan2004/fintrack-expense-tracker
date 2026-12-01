@@ -100,7 +100,7 @@ export function ExpenseList({
     return (
       <section
         aria-label="Expense list loading"
-        className="rounded-2xl border border-white/70 bg-white/55 p-5 shadow-lg shadow-indigo-950/5 ring-1 ring-slate-900/5 backdrop-blur-2xl sm:p-6"
+        className="rounded-2xl border border-white/60 bg-white/35 p-5 shadow-[0_8px_32px_rgba(31,38,135,0.08),inset_0_1px_0_rgba(255,255,255,0.8)] backdrop-blur-2xl backdrop-saturate-150 sm:p-6"
       >
         <div className="mb-5 h-5 w-36 animate-pulse rounded bg-slate-200" />
         <div className="space-y-4">
@@ -124,7 +124,7 @@ export function ExpenseList({
   return (
     <section
       aria-label="Recent expenses"
-      className="rounded-2xl border border-white/70 bg-white/55 p-5 shadow-lg shadow-indigo-950/5 ring-1 ring-slate-900/5 backdrop-blur-2xl sm:p-6"
+      className="rounded-2xl border border-white/60 bg-white/35 p-5 shadow-[0_8px_32px_rgba(31,38,135,0.08),inset_0_1px_0_rgba(255,255,255,0.8)] backdrop-blur-2xl backdrop-saturate-150 sm:p-6"
     >
       <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
         <div className="flex items-baseline gap-2">
@@ -177,7 +177,7 @@ export function ExpenseList({
           value={searchQuery}
           onChange={(e) => setSearchQuery(e.target.value)}
           placeholder="Search by title or category..."
-          className="block w-full rounded-xl border border-slate-200 bg-slate-50/60 py-2 pr-8 pl-8.5 text-xs text-slate-900 placeholder:text-slate-400 transition-colors duration-150 focus:border-indigo-600 focus:bg-white focus:ring-2 focus:ring-indigo-100 focus:outline-none"
+          className="block w-full rounded-xl border border-white/65 bg-white/45 py-2 pr-8 pl-8.5 text-xs text-slate-900 backdrop-blur-md placeholder:text-slate-400 transition-colors duration-150 focus:border-indigo-500 focus:bg-white/75 focus:ring-2 focus:ring-indigo-100 focus:outline-none"
         />
         {searchQuery && (
           <button
@@ -229,7 +229,7 @@ export function ExpenseList({
             return (
               <li
                 key={expense.id}
-                className="group -mx-2 flex items-center justify-between gap-2.5 rounded-xl px-2 py-3 transition-all duration-150 hover:bg-white/90 hover:shadow-xs sm:gap-3"
+                className="group -mx-2 flex items-center justify-between gap-2.5 rounded-xl px-2 py-3 transition-all duration-150 hover:bg-white/55 hover:shadow-xs sm:gap-3"
               >
                 <div className="flex min-w-0 items-center gap-3.5">
                   <div
