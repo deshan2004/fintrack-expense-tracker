@@ -1,0 +1,252 @@
+import { useState, type FormEvent } from 'react';
+import { AlertCircle, Loader2, Plus } from 'lucide-react';
+import {
+  EXPENSE_CATEGORIES,
+  type CreateExpenseDTO,
+  type ExpenseCategory,
+} from '../types/expense';
+import { CATEGORY_META } from '../utils/format';
+import { CategoryIcon } from './CategoryIcon';
+
+interface ExpenseFormProps {
+  onSubmit: (expense: CreateExpenseDTO) => Promise<boolean>;
+  isSubmitting: boolean;
+}
+
+interface FormErrors {
+  title?: string;
+  amount?: string;
+  category?: string;
+}
+
+const QUICK_AMOUNTS = [500, 1000, 2500, 5000] as const;
+
+export function ExpenseForm({ onSubmit, isSubmitting }: ExpenseFormProps) {
+  const [title, setTitle] = useState('');
+  const [amount, setAmount] = useState('');
+  const [category, setCategory] = useState<ExpenseCategory>('Food');
+  const [errors, setErrors] = useState<FormErrors>({});
+
+  function validate(): CreateExpenseDTO | null {
+    const nextErrors: FormErrors = {};
+    const trimmedTitle = title.trim();
+
+    if (!trimmedTitle) {
+      nextErrors.title = 'Please enter a title.';
+    } else if (trimmedTitle.length > 255) {
+      nextErrors.title = 'Title must be 255 characters or fewer.';
+    }
+
+    const parsedAmount = Number(amount);
+    if (!amount.trim() || !Number.isFinite(parsedAmount) || parsedAmount <= 0) {
+      nextErrors.amount = 'Enter a valid amount greater than 0.';
+    } else if (parsedAmount > 99999999.99) {
+      nextErrors.amount = 'Amount cannot exceed 99,999,999.99.';
+    }
+
+    if (!EXPENSE_CATEGORIES.includes(category)) {
+      nextErrors.category = 'Please select a valid category.';
+    }
+
+    setErrors(nextErrors);
+    if (Object.keys(nextErrors).length > 0) {
+      return null;
+    }
+
+    return {
+      title: trimmedTitle,
+      amount: Math.round(parsedAmount * 100) / 100,
+      category,
+    };
+  }
+
+  async function handleSubmit(event: FormEvent<HTMLFormElement>) {
+    event.preventDefault();
+    const payload = validate();
+    if (!payload) return;
+
+    const succeeded = await onSubmit(payload);
+    if (succeeded) {
+      setTitle('');
+      setAmount('');
+      setCategory('Food');
+      setErrors({});
+    }
+  }
+
+  return (
+    <section
+      aria-label="Add expense"
+      className="rounded-2xl border border-white/70 bg-white/55 p-5 shadow-lg shadow-indigo-950/5 ring-1 ring-slate-900/5 backdrop-blur-2xl sm:p-6"
+    >
+      <h2 className="text-base font-semibold text-slate-900">Add expense</h2>
+      <p className="mt-0.5 text-sm text-slate-500">Record a new transaction.</p>
+
+      <form onSubmit={handleSubmit} noValidate className="mt-5 space-y-4">
+        <div>
+          <label
+            htmlFor="expense-title"
+            className="block text-sm font-medium text-slate-700"
+          >
+            Title
+          </label>
+          <input
+            id="expense-title"
+            type="text"
+            value={title}
+            onChange={(e) => {
+              setTitle(e.target.value);
+              if (errors.title) setErrors((prev) => ({ ...prev, title: undefined }));
+            }}
+            placeholder="e.g. Internet Bill"
+            disabled={isSubmitting}
+            aria-invalid={Boolean(errors.title)}
+            aria-describedby={errors.title ? 'expense-title-error' : undefined}
+            className={`mt-1.5 block w-full rounded-xl border px-3.5 py-2.5 text-sm text-slate-900 placeholder:text-slate-400 focus:outline-none focus:ring-2 ${
+              errors.title
+                ? 'border-red-300 focus:border-red-500 focus:ring-red-100'
+                : 'border-slate-200 focus:border-indigo-600 focus:ring-indigo-100'
+            } disabled:cursor-not-allowed disabled:bg-slate-50 disabled:text-slate-500`}
+          />
+          {errors.title && (
+            <p
+              id="expense-title-error"
+              className="mt-1.5 flex items-center gap-1.5 text-xs text-red-600"
+            >
+              <AlertCircle className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
+              <span>{errors.title}</span>
+            </p>
+          )}
+        </div>
+
+        <div>
+          <label
+            htmlFor="expense-amount"
+            className="block text-sm font-medium text-slate-700"
+          >
+            Amount
+          </label>
+          <div
+            className={`mt-1.5 flex overflow-hidden rounded-xl border focus-within:ring-2 ${
+              errors.amount
+                ? 'border-red-300 focus-within:border-red-500 focus-within:ring-red-100'
+                : 'border-slate-200 focus-within:border-indigo-600 focus-within:ring-indigo-100'
+            }`}
+          >
+            <span className="inline-flex items-center border-r border-slate-200 bg-slate-50 px-3 text-sm font-medium text-slate-500 select-none">
+              Rs.
+            </span>
+            <input
+              id="expense-amount"
+              type="number"
+              inputMode="decimal"
+              step="0.01"
+              min="0.01"
+              value={amount}
+              onChange={(e) => {
+                setAmount(e.target.value);
+                if (errors.amount) setErrors((prev) => ({ ...prev, amount: undefined }));
+              }}
+              placeholder="0.00"
+              disabled={isSubmitting}
+              aria-invalid={Boolean(errors.amount)}
+              aria-describedby={errors.amount ? 'expense-amount-error' : undefined}
+              className="block w-full bg-white px-3.5 py-2.5 text-sm text-slate-900 tabular-nums placeholder:text-slate-400 focus:outline-none disabled:cursor-not-allowed disabled:bg-slate-50 disabled:text-slate-500"
+            />
+          </div>
+          {errors.amount && (
+            <p
+              id="expense-amount-error"
+              className="mt-1.5 flex items-center gap-1.5 text-xs text-red-600"
+            >
+              <AlertCircle className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
+              <span>{errors.amount}</span>
+            </p>
+          )}
+          <div className="mt-2 grid grid-cols-4 gap-1.5">
+            {QUICK_AMOUNTS.map((preset) => (
+              <button
+                key={preset}
+                type="button"
+                disabled={isSubmitting}
+                onClick={() => {
+                  const current = Number(amount);
+                  const next = Number.isFinite(current) && current > 0 ? current + preset : preset;
+                  setAmount(String(next));
+                  if (errors.amount) setErrors((prev) => ({ ...prev, amount: undefined }));
+                }}
+                className="rounded-lg border border-white/80 bg-white/55 px-1.5 py-1.5 text-[11px] font-medium text-slate-700 tabular-nums shadow-xs ring-1 ring-slate-900/5 backdrop-blur-md transition-all duration-150 hover:border-indigo-300/70 hover:bg-indigo-500/10 hover:text-indigo-700 focus:ring-2 focus:ring-indigo-500 focus:outline-none active:scale-95 disabled:cursor-not-allowed disabled:opacity-50"
+              >
+                +{preset.toLocaleString('en-US')}
+              </button>
+            ))}
+          </div>
+        </div>
+
+        <div>
+          <label
+            htmlFor="expense-category"
+            className="block text-sm font-medium text-slate-700"
+          >
+            Category
+          </label>
+          <div className="relative mt-1.5">
+            <span className="pointer-events-none absolute inset-y-0 left-0 flex items-center pl-3.5">
+              <CategoryIcon
+                category={category}
+                className={`h-4 w-4 ${CATEGORY_META[category].textColor}`}
+              />
+            </span>
+            <select
+              id="expense-category"
+              value={category}
+              onChange={(e) => {
+                setCategory(e.target.value as ExpenseCategory);
+                if (errors.category) {
+                  setErrors((prev) => ({ ...prev, category: undefined }));
+                }
+              }}
+              disabled={isSubmitting}
+              aria-invalid={Boolean(errors.category)}
+              aria-describedby={errors.category ? 'expense-category-error' : undefined}
+              className="block w-full rounded-xl border border-slate-200 bg-white py-2.5 pr-3.5 pl-10 text-sm text-slate-900 focus:border-indigo-600 focus:ring-2 focus:ring-indigo-100 focus:outline-none disabled:cursor-not-allowed disabled:bg-slate-50 disabled:text-slate-500"
+            >
+              {EXPENSE_CATEGORIES.map((cat) => (
+                <option key={cat} value={cat}>
+                  {cat}
+                </option>
+              ))}
+            </select>
+          </div>
+          {errors.category && (
+            <p
+              id="expense-category-error"
+              className="mt-1.5 flex items-center gap-1.5 text-xs text-red-600"
+            >
+              <AlertCircle className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
+              <span>{errors.category}</span>
+            </p>
+          )}
+        </div>
+
+        <button
+          type="submit"
+          disabled={isSubmitting}
+          className="inline-flex w-full items-center justify-center gap-2 rounded-xl border border-indigo-400/40 bg-gradient-to-r from-indigo-600/85 to-violet-600/85 px-4 py-2.5 text-sm font-medium text-white shadow-md shadow-indigo-500/20 backdrop-blur-md transition-all duration-150 [box-shadow:inset_0_1px_0_rgba(255,255,255,0.35),0_4px_14px_rgba(79,70,229,0.22)] hover:from-indigo-500/90 hover:to-violet-500/90 focus:ring-2 focus:ring-indigo-500 focus:ring-offset-2 focus:outline-none active:scale-[0.99] disabled:cursor-not-allowed disabled:opacity-60"
+        >
+          {isSubmitting ? (
+            <>
+              <Loader2 className="h-4 w-4 animate-spin" aria-hidden="true" />
+              <span>Adding expense...</span>
+            </>
+          ) : (
+            <>
+              <Plus className="h-4 w-4" aria-hidden="true" />
+              <span>Add expense</span>
+            </>
+          )}
+        </button>
+      </form>
+    </section>
+  );
+}
