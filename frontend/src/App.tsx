@@ -157,16 +157,16 @@ export function App() {
 
           <nav
             aria-label="Primary navigation"
-            className="inline-flex w-full items-center justify-center gap-1 rounded-xl border border-white/12 bg-white/[0.05] p-1 backdrop-blur-md sm:w-auto sm:justify-end"
+            className="inline-flex w-full items-center justify-center gap-1.5 rounded-xl border border-white/12 bg-white/[0.04] p-1 shadow-[inset_0_1px_0_rgba(255,255,255,0.06)] backdrop-blur-md sm:w-auto sm:justify-end"
           >
             <button
               type="button"
               onClick={() => setActivePage('dashboard')}
               aria-current={activePage === 'dashboard' ? 'page' : undefined}
-              className={`inline-flex flex-1 items-center justify-center gap-1.5 rounded-lg px-3 py-1.5 text-xs font-medium transition-all duration-150 focus:ring-2 focus:ring-indigo-400 focus:outline-none sm:flex-initial ${
+              className={`inline-flex flex-1 items-center justify-center gap-1.5 rounded-lg border px-3.5 py-1.5 text-xs font-medium transition-all duration-150 focus:ring-2 focus:ring-indigo-400 focus:outline-none sm:flex-initial ${
                 activePage === 'dashboard'
-                  ? 'bg-white/15 text-white shadow-xs'
-                  : 'text-slate-400 hover:text-white'
+                  ? 'border-indigo-400/40 bg-gradient-to-r from-indigo-500/80 to-violet-600/80 text-white shadow-sm shadow-indigo-500/25 [box-shadow:inset_0_1px_0_rgba(255,255,255,0.28)]'
+                  : 'border-transparent text-slate-300 hover:bg-white/[0.08] hover:text-white'
               }`}
             >
               <LayoutDashboard className="h-3.5 w-3.5" aria-hidden="true" />
@@ -176,10 +176,10 @@ export function App() {
               type="button"
               onClick={() => setActivePage('add')}
               aria-current={activePage === 'add' ? 'page' : undefined}
-              className={`inline-flex flex-1 items-center justify-center gap-1.5 rounded-lg px-3 py-1.5 text-xs font-medium transition-all duration-150 focus:ring-2 focus:ring-indigo-400 focus:outline-none sm:flex-initial ${
+              className={`inline-flex flex-1 items-center justify-center gap-1.5 rounded-lg border px-3.5 py-1.5 text-xs font-medium transition-all duration-150 focus:ring-2 focus:ring-indigo-400 focus:outline-none sm:flex-initial ${
                 activePage === 'add'
-                  ? 'bg-gradient-to-r from-indigo-500/90 to-violet-600/90 text-white shadow-sm shadow-indigo-500/25'
-                  : 'text-slate-300 hover:bg-white/[0.08] hover:text-white'
+                  ? 'border-indigo-400/40 bg-gradient-to-r from-indigo-500/80 to-violet-600/80 text-white shadow-sm shadow-indigo-500/25 [box-shadow:inset_0_1px_0_rgba(255,255,255,0.28)]'
+                  : 'border-transparent text-slate-300 hover:bg-white/[0.08] hover:text-white'
               }`}
             >
               <Plus className="h-3.5 w-3.5" aria-hidden="true" />
