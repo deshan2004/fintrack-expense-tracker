@@ -36,6 +36,55 @@ export interface CategoryMeta {
   pillBg: string;
 }
 
+const CATEGORY_KEYWORDS: Array<{ category: ExpenseCategory; keywords: string[] }> = [
+  {
+    category: 'Food',
+    keywords: ['lunch', 'dinner', 'breakfast', 'coffee', 'tea', 'food', 'grocery', 'groceries', 'restaurant', 'pizza', 'burger', 'rice', 'meal', 'snack'],
+  },
+  {
+    category: 'Transport',
+    keywords: ['uber', 'pickme', 'bus', 'train', 'taxi', 'fuel', 'petrol', 'diesel', 'parking', 'ride', 'flight', 'grab'],
+  },
+  {
+    category: 'Utilities',
+    keywords: ['electricity', 'water', 'internet', 'wifi', 'fibre', 'dialog', 'mobitel', 'slt', 'bill', 'gas', 'phone', 'recharge'],
+  },
+  {
+    category: 'Shopping',
+    keywords: ['shirt', 'shoes', 'clothes', 'shopping', 'amazon', 'daraz', 'mall', 'bag', 'watch', 'gift'],
+  },
+  {
+    category: 'Housing',
+    keywords: ['rent', 'lease', 'apartment', 'house', 'repair', 'maintenance', 'furniture'],
+  },
+  {
+    category: 'Healthcare',
+    keywords: ['pharmacy', 'doctor', 'hospital', 'medicine', 'vitamin', 'vitamins', 'dental', 'clinic', 'medical', 'health'],
+  },
+  {
+    category: 'Education',
+    keywords: ['course', 'book', 'books', 'tuition', 'udemy', 'coursera', 'exam', 'university', 'campus', 'stationery'],
+  },
+  {
+    category: 'Entertainment',
+    keywords: ['movie', 'cinema', 'game', 'games', 'concert', 'ticket', 'tickets', 'party', 'music'],
+  },
+  {
+    category: 'Subscriptions',
+    keywords: ['netflix', 'spotify', 'youtube', 'icloud', 'chatgpt', 'subscription', 'membership', 'prime'],
+  },
+];
+
+export function inferCategoryFromTitle(title: string): ExpenseCategory | null {
+  const lower = title.toLowerCase();
+  for (const entry of CATEGORY_KEYWORDS) {
+    if (entry.keywords.some((kw) => lower.includes(kw))) {
+      return entry.category;
+    }
+  }
+  return null;
+}
+
 export const CATEGORY_META: Record<ExpenseCategory, CategoryMeta> = {
   Utilities: {
     barBg: 'bg-indigo-500',

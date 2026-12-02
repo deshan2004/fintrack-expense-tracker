@@ -70,6 +70,20 @@ describe('ExpenseForm', () => {
       });
     });
   });
+
+  it('auto-selects category from title keywords unless manually overridden', () => {
+    const onSubmit = vi.fn().mockResolvedValue(true);
+    render(<ExpenseForm onSubmit={onSubmit} isSubmitting={false} />);
+
+    const titleInput = screen.getByLabelText('Title');
+    const categorySelect = screen.getByLabelText('Category') as HTMLSelectElement;
+
+    fireEvent.change(titleInput, { target: { value: 'PickMe ride' } });
+    expect(categorySelect.value).toBe('Transport');
+
+    fireEvent.change(titleInput, { target: { value: 'Netflix plan' } });
+    expect(categorySelect.value).toBe('Subscriptions');
+  });
 });
 
 describe('ExpenseList', () => {

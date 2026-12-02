@@ -5,7 +5,7 @@ import {
   type CreateExpenseDTO,
   type ExpenseCategory,
 } from '../types/expense';
-import { CATEGORY_META } from '../utils/format';
+import { CATEGORY_META, inferCategoryFromTitle } from '../utils/format';
 import { CategoryIcon } from './CategoryIcon';
 
 interface ExpenseFormProps {
@@ -25,6 +25,7 @@ export function ExpenseForm({ onSubmit, isSubmitting }: ExpenseFormProps) {
   const [title, setTitle] = useState('');
   const [amount, setAmount] = useState('');
   const [category, setCategory] = useState<ExpenseCategory>('Food');
+  const [hasManualCategory, setHasManualCategory] = useState(false);
   const [errors, setErrors] = useState<FormErrors>({});
 
   function validate(): CreateExpenseDTO | null {
@@ -70,6 +71,7 @@ export function ExpenseForm({ onSubmit, isSubmitting }: ExpenseFormProps) {
       setTitle('');
       setAmount('');
       setCategory('Food');
+      setHasManualCategory(false);
       setErrors({});
     }
   }
@@ -95,7 +97,14 @@ export function ExpenseForm({ onSubmit, isSubmitting }: ExpenseFormProps) {
             type="text"
             value={title}
             onChange={(e) => {
-              setTitle(e.target.value);
+              const nextTitle = e.target.value;
+              setTitle(nextTitle);
+              if (!hasManualCategory) {
+                const inferred = inferCategoryFromTitle(nextTitle);
+                if (inferred) {
+                  setCategory(inferred);
+                }
+              }
               if (errors.title) setErrors((prev) => ({ ...prev, title: undefined }));
             }}
             placeholder="e.g. Internet Bill"
@@ -202,6 +211,7 @@ export function ExpenseForm({ onSubmit, isSubmitting }: ExpenseFormProps) {
               value={category}
               onChange={(e) => {
                 setCategory(e.target.value as ExpenseCategory);
+                setHasManualCategory(true);
                 if (errors.category) {
                   setErrors((prev) => ({ ...prev, category: undefined }));
                 }
