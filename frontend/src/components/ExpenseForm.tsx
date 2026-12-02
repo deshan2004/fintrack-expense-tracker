@@ -8,9 +8,16 @@ import {
 import { CATEGORY_META, inferCategoryFromTitle } from '../utils/format';
 import { CategoryIcon } from './CategoryIcon';
 
+export interface ExpenseDraft {
+  title: string;
+  amount: number;
+  category: ExpenseCategory;
+}
+
 interface ExpenseFormProps {
   onSubmit: (expense: CreateExpenseDTO) => Promise<boolean>;
   isSubmitting: boolean;
+  onDraftChange?: (draft: ExpenseDraft) => void;
 }
 
 interface FormErrors {
@@ -21,12 +28,27 @@ interface FormErrors {
 
 const QUICK_AMOUNTS = [500, 1000, 2500, 5000] as const;
 
-export function ExpenseForm({ onSubmit, isSubmitting }: ExpenseFormProps) {
+export function ExpenseForm({
+  onSubmit,
+  isSubmitting,
+  onDraftChange,
+}: ExpenseFormProps) {
   const [title, setTitle] = useState('');
   const [amount, setAmount] = useState('');
   const [category, setCategory] = useState<ExpenseCategory>('Food');
   const [hasManualCategory, setHasManualCategory] = useState(false);
+  const [isAutoMatched, setIsAutoMatched] = useState(false);
   const [errors, setErrors] = useState<FormErrors>({});
+
+  function emitDraft(nextTitle: string, nextAmount: string, nextCategory: ExpenseCategory) {
+    if (!onDraftChange) return;
+    const parsed = Number(nextAmount);
+    onDraftChange({
+      title: nextTitle.trim(),
+      amount: Number.isFinite(parsed) && parsed > 0 ? parsed : 0,
+      category: nextCategory,
+    });
+  }
 
   function validate(): CreateExpenseDTO | null {
     const nextErrors: FormErrors = {};
@@ -72,7 +94,9 @@ export function ExpenseForm({ onSubmit, isSubmitting }: ExpenseFormProps) {
       setAmount('');
       setCategory('Food');
       setHasManualCategory(false);
+      setIsAutoMatched(false);
       setErrors({});
+      emitDraft('', '', 'Food');
     }
   }
 
@@ -99,12 +123,18 @@ export function ExpenseForm({ onSubmit, isSubmitting }: ExpenseFormProps) {
             onChange={(e) => {
               const nextTitle = e.target.value;
               setTitle(nextTitle);
+              let nextCategory = category;
               if (!hasManualCategory) {
                 const inferred = inferCategoryFromTitle(nextTitle);
                 if (inferred) {
+                  nextCategory = inferred;
                   setCategory(inferred);
+                  setIsAutoMatched(true);
+                } else {
+                  setIsAutoMatched(false);
                 }
               }
+              emitDraft(nextTitle, amount, nextCategory);
               if (errors.title) setErrors((prev) => ({ ...prev, title: undefined }));
             }}
             placeholder="e.g. Internet Bill"
@@ -153,7 +183,9 @@ export function ExpenseForm({ onSubmit, isSubmitting }: ExpenseFormProps) {
               min="0.01"
               value={amount}
               onChange={(e) => {
-                setAmount(e.target.value);
+                const nextAmount = e.target.value;
+                setAmount(nextAmount);
+                emitDraft(title, nextAmount, category);
                 if (errors.amount) setErrors((prev) => ({ ...prev, amount: undefined }));
               }}
               placeholder="0.00"
@@ -181,7 +213,9 @@ export function ExpenseForm({ onSubmit, isSubmitting }: ExpenseFormProps) {
                 onClick={() => {
                   const current = Number(amount);
                   const next = Number.isFinite(current) && current > 0 ? current + preset : preset;
-                  setAmount(String(next));
+                  const nextStr = String(next);
+                  setAmount(nextStr);
+                  emitDraft(title, nextStr, category);
                   if (errors.amount) setErrors((prev) => ({ ...prev, amount: undefined }));
                 }}
                 className="rounded-lg border border-white/15 bg-white/[0.06] px-1.5 py-1.5 text-[11px] font-medium text-slate-300 tabular-nums backdrop-blur-md transition-all duration-150 hover:border-indigo-400/50 hover:bg-indigo-500/20 hover:text-white focus:ring-2 focus:ring-indigo-400 focus:outline-none active:scale-95 disabled:cursor-not-allowed disabled:opacity-50"
@@ -193,12 +227,19 @@ export function ExpenseForm({ onSubmit, isSubmitting }: ExpenseFormProps) {
         </div>
 
         <div>
-          <label
-            htmlFor="expense-category"
-            className="block text-sm font-medium text-slate-300"
-          >
-            Category
-          </label>
+          <div className="flex items-center justify-between">
+            <label
+              htmlFor="expense-category"
+              className="block text-sm font-medium text-slate-300"
+            >
+              Category
+            </label>
+            {isAutoMatched && (
+              <span className="rounded-full border border-indigo-400/30 bg-indigo-500/15 px-2 py-0.5 text-[10px] font-medium text-indigo-300">
+                Auto-detected
+              </span>
+            )}
+          </div>
           <div className="relative mt-1.5">
             <span className="pointer-events-none absolute inset-y-0 left-0 flex items-center pl-3.5">
               <CategoryIcon
@@ -210,8 +251,11 @@ export function ExpenseForm({ onSubmit, isSubmitting }: ExpenseFormProps) {
               id="expense-category"
               value={category}
               onChange={(e) => {
-                setCategory(e.target.value as ExpenseCategory);
+                const nextCategory = e.target.value as ExpenseCategory;
+                setCategory(nextCategory);
                 setHasManualCategory(true);
+                setIsAutoMatched(false);
+                emitDraft(title, amount, nextCategory);
                 if (errors.category) {
                   setErrors((prev) => ({ ...prev, category: undefined }));
                 }

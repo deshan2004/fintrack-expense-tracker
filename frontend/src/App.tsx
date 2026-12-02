@@ -8,12 +8,14 @@ import {
   RefreshCw,
   X,
 } from 'lucide-react';
-import { ExpenseForm } from './components/ExpenseForm';
+import { ExpenseForm, type ExpenseDraft } from './components/ExpenseForm';
 import { ExpenseList } from './components/ExpenseList';
 import { ExpenseSummary } from './components/ExpenseSummary';
 import { FinTrackLogo } from './components/FinTrackLogo';
+import { CategoryIcon } from './components/CategoryIcon';
 import { ApiError, createExpense, deleteExpense, getExpenses } from './services/api';
 import type { CreateExpenseDTO, Expense, ExpenseCategory } from './types/expense';
+import { CATEGORY_META, formatLkr } from './utils/format';
 
 interface Toast {
   id: number;
@@ -30,6 +32,11 @@ export function App() {
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [deletingId, setDeletingId] = useState<number | null>(null);
   const [selectedCategory, setSelectedCategory] = useState<'All' | ExpenseCategory>('All');
+  const [draftExpense, setDraftExpense] = useState<ExpenseDraft>({
+    title: '',
+    amount: 0,
+    category: 'Food',
+  });
   const [connectionError, setConnectionError] = useState<string | null>(null);
   const [toast, setToast] = useState<Toast | null>(null);
 
@@ -247,17 +254,98 @@ export function App() {
             />
           </>
         ) : (
-          <div className="mx-auto max-w-lg space-y-4">
-            <button
-              type="button"
-              onClick={() => setActivePage('dashboard')}
-              className="inline-flex items-center gap-1.5 rounded-xl border border-white/12 bg-white/[0.06] px-3 py-1.5 text-xs font-medium text-slate-300 backdrop-blur-md transition-colors hover:bg-white/[0.12] hover:text-white focus:ring-2 focus:ring-indigo-400 focus:outline-none"
-            >
-              <ArrowLeft className="h-3.5 w-3.5" aria-hidden="true" />
-              <span>Back to Dashboard</span>
-            </button>
+          <div className="space-y-5">
+            <div className="flex items-center justify-start">
+              <button
+                type="button"
+                onClick={() => setActivePage('dashboard')}
+                className="inline-flex items-center gap-1.5 rounded-xl border border-white/15 bg-white/[0.06] px-3.5 py-2 text-xs font-medium text-slate-200 shadow-sm backdrop-blur-md transition-all duration-150 hover:border-white/25 hover:bg-white/[0.12] hover:text-white focus:ring-2 focus:ring-indigo-400 focus:outline-none active:scale-95"
+              >
+                <ArrowLeft className="h-3.5 w-3.5" aria-hidden="true" />
+                <span>Back</span>
+              </button>
+            </div>
 
-            <ExpenseForm onSubmit={handleCreateExpense} isSubmitting={isSubmitting} />
+            <div className="grid grid-cols-1 gap-6 lg:grid-cols-12 lg:items-start">
+              <div className="lg:col-span-7">
+                <ExpenseForm
+                  onSubmit={handleCreateExpense}
+                  isSubmitting={isSubmitting}
+                  onDraftChange={setDraftExpense}
+                />
+              </div>
+
+              <aside
+                aria-label="Live transaction preview"
+                className="space-y-4 lg:col-span-5"
+              >
+                <div className="rounded-2xl border border-white/12 bg-white/[0.06] p-5 shadow-[0_8px_32px_rgba(0,0,0,0.4),inset_0_1px_0_rgba(255,255,255,0.12)] backdrop-blur-2xl backdrop-saturate-150 sm:p-6">
+                  <div className="flex items-center justify-between">
+                    <h3 className="text-sm font-semibold text-white">Live Preview</h3>
+                    <span className="rounded-full border border-indigo-400/30 bg-indigo-500/15 px-2 py-0.5 text-[10px] font-medium text-indigo-300">
+                      Real-time
+                    </span>
+                  </div>
+                  <p className="mt-0.5 text-xs text-slate-400">
+                    How this entry will appear in your ledger.
+                  </p>
+
+                  <div className="mt-4 flex items-center justify-between gap-3 rounded-xl border border-white/10 bg-white/[0.05] p-3.5">
+                    <div className="flex min-w-0 items-center gap-3">
+                      <div
+                        className={`flex h-10 w-10 shrink-0 items-center justify-center rounded-xl text-white transition-all duration-200 ${CATEGORY_META[draftExpense.category].iconBg}`}
+                      >
+                        <CategoryIcon category={draftExpense.category} className="h-5 w-5" />
+                      </div>
+                      <div className="min-w-0">
+                        <p className="truncate text-sm font-medium text-white">
+                          {draftExpense.title || 'e.g. Internet Bill'}
+                        </p>
+                        <p className="mt-0.5 flex items-center gap-1.5 text-xs">
+                          <span className={`font-medium ${CATEGORY_META[draftExpense.category].textColor}`}>
+                            {draftExpense.category}
+                          </span>
+                          <span className="text-slate-600" aria-hidden="true">
+                            •
+                          </span>
+                          <span className="text-slate-400">Today</span>
+                        </p>
+                      </div>
+                    </div>
+                    <span className="shrink-0 text-sm font-semibold text-white tabular-nums">
+                      {formatLkr(draftExpense.amount)}
+                    </span>
+                  </div>
+
+                  <div className="mt-4 space-y-2.5 border-t border-white/10 pt-4 text-xs">
+                    {(() => {
+                      const currentTotal = expenses.reduce(
+                        (sum, item) => sum + Number(item.amount),
+                        0
+                      );
+                      const projectedTotal = currentTotal + draftExpense.amount;
+
+                      return (
+                        <>
+                          <div className="flex items-center justify-between text-slate-400">
+                            <span>Current total</span>
+                            <span className="font-medium text-slate-200 tabular-nums">
+                              {formatLkr(currentTotal)}
+                            </span>
+                          </div>
+                          <div className="flex items-center justify-between text-slate-400">
+                            <span>Projected total</span>
+                            <span className="font-semibold text-indigo-300 tabular-nums">
+                              {formatLkr(projectedTotal)}
+                            </span>
+                          </div>
+                        </>
+                      );
+                    })()}
+                  </div>
+                </div>
+              </aside>
+            </div>
           </div>
         )}
       </main>
