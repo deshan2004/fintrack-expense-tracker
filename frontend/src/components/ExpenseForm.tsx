@@ -79,16 +79,16 @@ export function ExpenseForm({ onSubmit, isSubmitting }: ExpenseFormProps) {
   return (
     <section
       aria-label="Add expense"
-      className="rounded-2xl border border-white/70 bg-white/65 p-5 shadow-[0_8px_32px_rgba(31,38,135,0.10),inset_0_1px_0_rgba(255,255,255,0.85)] backdrop-blur-2xl backdrop-saturate-150 sm:p-6"
+      className="rounded-2xl border border-white/12 bg-white/[0.06] p-5 shadow-[0_8px_32px_rgba(0,0,0,0.4),inset_0_1px_0_rgba(255,255,255,0.12)] backdrop-blur-2xl backdrop-saturate-150 sm:p-6"
     >
-      <h2 className="text-base font-semibold text-slate-900">Add expense</h2>
-      <p className="mt-0.5 text-sm text-slate-500">Record a new transaction.</p>
+      <h2 className="text-base font-semibold text-white">Add expense</h2>
+      <p className="mt-0.5 text-sm text-slate-400">Record a new transaction.</p>
 
       <form onSubmit={handleSubmit} noValidate className="mt-5 space-y-4">
         <div>
           <label
             htmlFor="expense-title"
-            className="block text-sm font-medium text-slate-700"
+            className="block text-sm font-medium text-slate-300"
           >
             Title
           </label>
@@ -111,16 +111,16 @@ export function ExpenseForm({ onSubmit, isSubmitting }: ExpenseFormProps) {
             disabled={isSubmitting}
             aria-invalid={Boolean(errors.title)}
             aria-describedby={errors.title ? 'expense-title-error' : undefined}
-            className={`mt-1.5 block w-full rounded-xl border bg-white/50 px-3.5 py-2.5 text-sm text-slate-900 backdrop-blur-md placeholder:text-slate-400 transition-colors focus:bg-white/80 focus:outline-none focus:ring-2 ${
+            className={`mt-1.5 block w-full rounded-xl border bg-white/[0.06] px-3.5 py-2.5 text-sm text-white backdrop-blur-md placeholder:text-slate-500 transition-colors focus:bg-white/[0.1] focus:outline-none focus:ring-2 ${
               errors.title
-                ? 'border-red-300 focus:border-red-500 focus:ring-red-100'
-                : 'border-white/65 focus:border-indigo-500 focus:ring-indigo-100'
-            } disabled:cursor-not-allowed disabled:bg-slate-50/50 disabled:text-slate-500`}
+                ? 'border-red-400/60 focus:border-red-400 focus:ring-red-500/20'
+                : 'border-white/15 focus:border-indigo-400/70 focus:ring-indigo-500/20'
+            } disabled:cursor-not-allowed disabled:opacity-50`}
           />
           {errors.title && (
             <p
               id="expense-title-error"
-              className="mt-1.5 flex items-center gap-1.5 text-xs text-red-600"
+              className="mt-1.5 flex items-center gap-1.5 text-xs text-red-400"
             >
               <AlertCircle className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
               <span>{errors.title}</span>
@@ -131,18 +131,18 @@ export function ExpenseForm({ onSubmit, isSubmitting }: ExpenseFormProps) {
         <div>
           <label
             htmlFor="expense-amount"
-            className="block text-sm font-medium text-slate-700"
+            className="block text-sm font-medium text-slate-300"
           >
             Amount
           </label>
           <div
-            className={`mt-1.5 flex overflow-hidden rounded-xl border bg-white/50 backdrop-blur-md transition-colors focus-within:bg-white/80 focus-within:ring-2 ${
+            className={`mt-1.5 flex overflow-hidden rounded-xl border bg-white/[0.06] backdrop-blur-md transition-colors focus-within:bg-white/[0.1] focus-within:ring-2 ${
               errors.amount
-                ? 'border-red-300 focus-within:border-red-500 focus-within:ring-red-100'
-                : 'border-white/65 focus-within:border-indigo-500 focus-within:ring-indigo-100'
+                ? 'border-red-400/60 focus-within:border-red-400 focus-within:ring-red-500/20'
+                : 'border-white/15 focus-within:border-indigo-400/70 focus-within:ring-indigo-500/20'
             }`}
           >
-            <span className="inline-flex items-center border-r border-white/60 bg-white/40 px-3 text-sm font-medium text-slate-600 select-none">
+            <span className="inline-flex items-center border-r border-white/10 bg-white/[0.05] px-3 text-sm font-medium text-slate-300 select-none">
               Rs.
             </span>
             <input
@@ -160,13 +160,13 @@ export function ExpenseForm({ onSubmit, isSubmitting }: ExpenseFormProps) {
               disabled={isSubmitting}
               aria-invalid={Boolean(errors.amount)}
               aria-describedby={errors.amount ? 'expense-amount-error' : undefined}
-              className="block w-full bg-transparent px-3.5 py-2.5 text-sm text-slate-900 tabular-nums placeholder:text-slate-400 focus:outline-none disabled:cursor-not-allowed disabled:text-slate-500"
+              className="block w-full bg-transparent px-3.5 py-2.5 text-sm text-white tabular-nums placeholder:text-slate-500 focus:outline-none disabled:cursor-not-allowed disabled:opacity-50"
             />
           </div>
           {errors.amount && (
             <p
               id="expense-amount-error"
-              className="mt-1.5 flex items-center gap-1.5 text-xs text-red-600"
+              className="mt-1.5 flex items-center gap-1.5 text-xs text-red-400"
             >
               <AlertCircle className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
               <span>{errors.amount}</span>
@@ -184,7 +184,7 @@ export function ExpenseForm({ onSubmit, isSubmitting }: ExpenseFormProps) {
                   setAmount(String(next));
                   if (errors.amount) setErrors((prev) => ({ ...prev, amount: undefined }));
                 }}
-                className="rounded-lg border border-white/80 bg-white/55 px-1.5 py-1.5 text-[11px] font-medium text-slate-700 tabular-nums shadow-xs ring-1 ring-slate-900/5 backdrop-blur-md transition-all duration-150 hover:border-indigo-300/70 hover:bg-indigo-500/10 hover:text-indigo-700 focus:ring-2 focus:ring-indigo-500 focus:outline-none active:scale-95 disabled:cursor-not-allowed disabled:opacity-50"
+                className="rounded-lg border border-white/15 bg-white/[0.06] px-1.5 py-1.5 text-[11px] font-medium text-slate-300 tabular-nums backdrop-blur-md transition-all duration-150 hover:border-indigo-400/50 hover:bg-indigo-500/20 hover:text-white focus:ring-2 focus:ring-indigo-400 focus:outline-none active:scale-95 disabled:cursor-not-allowed disabled:opacity-50"
               >
                 +{preset.toLocaleString('en-US')}
               </button>
@@ -195,7 +195,7 @@ export function ExpenseForm({ onSubmit, isSubmitting }: ExpenseFormProps) {
         <div>
           <label
             htmlFor="expense-category"
-            className="block text-sm font-medium text-slate-700"
+            className="block text-sm font-medium text-slate-300"
           >
             Category
           </label>
@@ -219,10 +219,10 @@ export function ExpenseForm({ onSubmit, isSubmitting }: ExpenseFormProps) {
               disabled={isSubmitting}
               aria-invalid={Boolean(errors.category)}
               aria-describedby={errors.category ? 'expense-category-error' : undefined}
-              className="block w-full rounded-xl border border-white/65 bg-white/50 py-2.5 pr-3.5 pl-10 text-sm text-slate-900 backdrop-blur-md transition-colors focus:border-indigo-500 focus:bg-white/80 focus:ring-2 focus:ring-indigo-100 focus:outline-none disabled:cursor-not-allowed disabled:bg-slate-50/50 disabled:text-slate-500"
+              className="block w-full rounded-xl border border-white/15 bg-white/[0.06] py-2.5 pr-3.5 pl-10 text-sm text-white backdrop-blur-md transition-colors [color-scheme:dark] focus:border-indigo-400/70 focus:bg-white/[0.1] focus:ring-2 focus:ring-indigo-500/20 focus:outline-none disabled:cursor-not-allowed disabled:opacity-50"
             >
               {EXPENSE_CATEGORIES.map((cat) => (
-                <option key={cat} value={cat}>
+                <option key={cat} value={cat} className="bg-slate-900 text-white">
                   {cat}
                 </option>
               ))}
@@ -231,7 +231,7 @@ export function ExpenseForm({ onSubmit, isSubmitting }: ExpenseFormProps) {
           {errors.category && (
             <p
               id="expense-category-error"
-              className="mt-1.5 flex items-center gap-1.5 text-xs text-red-600"
+              className="mt-1.5 flex items-center gap-1.5 text-xs text-red-400"
             >
               <AlertCircle className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
               <span>{errors.category}</span>
@@ -242,7 +242,7 @@ export function ExpenseForm({ onSubmit, isSubmitting }: ExpenseFormProps) {
         <button
           type="submit"
           disabled={isSubmitting}
-          className="inline-flex w-full items-center justify-center gap-2 rounded-xl border border-indigo-400/40 bg-gradient-to-r from-indigo-600/85 to-violet-600/85 px-4 py-2.5 text-sm font-medium text-white shadow-md shadow-indigo-500/20 backdrop-blur-md transition-all duration-150 [box-shadow:inset_0_1px_0_rgba(255,255,255,0.35),0_4px_14px_rgba(79,70,229,0.22)] hover:from-indigo-500/90 hover:to-violet-500/90 focus:ring-2 focus:ring-indigo-500 focus:ring-offset-2 focus:outline-none active:scale-[0.99] disabled:cursor-not-allowed disabled:opacity-60"
+          className="inline-flex w-full items-center justify-center gap-2 rounded-xl border border-indigo-400/40 bg-gradient-to-r from-indigo-500/90 to-violet-600/90 px-4 py-2.5 text-sm font-medium text-white shadow-lg shadow-indigo-500/25 backdrop-blur-md transition-all duration-150 [box-shadow:inset_0_1px_0_rgba(255,255,255,0.3),0_8px_20px_rgba(79,70,229,0.3)] hover:from-indigo-400/95 hover:to-violet-500/95 focus:ring-2 focus:ring-indigo-400 focus:ring-offset-2 focus:ring-offset-slate-950 focus:outline-none active:scale-[0.99] disabled:cursor-not-allowed disabled:opacity-60"
         >
           {isSubmitting ? (
             <>

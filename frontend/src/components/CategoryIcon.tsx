@@ -1,13 +1,13 @@
 import {
-  Car,
-  CreditCard,
+  Building2,
+  CarFront,
+  Clapperboard,
   GraduationCap,
-  Heart,
-  Home,
-  MoreHorizontal,
+  HeartPulse,
+  Layers,
   ShoppingBag,
-  Ticket,
-  Utensils,
+  Sparkles,
+  UtensilsCrossed,
   Zap,
 } from 'lucide-react';
 import type { ExpenseCategory } from '../types/expense';
@@ -20,24 +20,24 @@ interface CategoryIconProps {
 export function CategoryIcon({ category, className = 'h-4 w-4' }: CategoryIconProps) {
   switch (category) {
     case 'Food':
-      return <Utensils className={className} aria-hidden="true" />;
+      return <UtensilsCrossed className={className} aria-hidden="true" />;
     case 'Transport':
-      return <Car className={className} aria-hidden="true" />;
+      return <CarFront className={className} aria-hidden="true" />;
     case 'Utilities':
       return <Zap className={className} aria-hidden="true" />;
     case 'Shopping':
       return <ShoppingBag className={className} aria-hidden="true" />;
     case 'Housing':
-      return <Home className={className} aria-hidden="true" />;
+      return <Building2 className={className} aria-hidden="true" />;
     case 'Healthcare':
-      return <Heart className={className} aria-hidden="true" />;
+      return <HeartPulse className={className} aria-hidden="true" />;
     case 'Education':
       return <GraduationCap className={className} aria-hidden="true" />;
     case 'Entertainment':
-      return <Ticket className={className} aria-hidden="true" />;
+      return <Clapperboard className={className} aria-hidden="true" />;
     case 'Subscriptions':
-      return <CreditCard className={className} aria-hidden="true" />;
+      return <Sparkles className={className} aria-hidden="true" />;
     case 'Other':
-      return <MoreHorizontal className={className} aria-hidden="true" />;
+      return <Layers className={className} aria-hidden="true" />;
   }
 }
