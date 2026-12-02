@@ -129,20 +129,20 @@ export function App() {
   }
 
   return (
-    <div className="relative flex min-h-screen flex-col overflow-x-hidden bg-[#070b14] text-slate-100">
-      {/* Deep dark-mode ambient glow mesh behind frosted glass cards */}
+    <div className="relative flex min-h-screen flex-col overflow-x-hidden bg-gradient-to-br from-slate-900 via-[#1a243d] to-indigo-950 text-slate-100">
+      {/* Soft twilight ambient glow behind frosted glass cards */}
       <div
         aria-hidden="true"
         className="pointer-events-none fixed inset-0 overflow-hidden"
       >
-        <div className="absolute -top-28 -left-24 h-[28rem] w-[28rem] rounded-full bg-indigo-600/25 blur-3xl" />
-        <div className="absolute top-1/4 -right-24 h-[30rem] w-[30rem] rounded-full bg-violet-600/20 blur-3xl" />
-        <div className="absolute -bottom-24 left-1/4 h-[26rem] w-[26rem] rounded-full bg-cyan-500/15 blur-3xl" />
+        <div className="absolute -top-28 -left-24 h-[28rem] w-[28rem] rounded-full bg-indigo-500/30 blur-3xl" />
+        <div className="absolute top-1/4 -right-24 h-[30rem] w-[30rem] rounded-full bg-violet-500/25 blur-3xl" />
+        <div className="absolute -bottom-24 left-1/4 h-[26rem] w-[26rem] rounded-full bg-sky-400/20 blur-3xl" />
       </div>
 
-      {/* Top Floating Dark Glass Header */}
+      {/* Top Floating Glass Header */}
       <div className="sticky top-0 z-30 px-3.5 pt-3.5 sm:px-6 sm:pt-5">
-        <header className="mx-auto flex max-w-5xl flex-wrap items-center justify-between gap-3 rounded-2xl border border-white/12 bg-white/[0.06] px-4 py-3 shadow-[0_8px_32px_rgba(0,0,0,0.45),inset_0_1px_0_rgba(255,255,255,0.12)] backdrop-blur-2xl backdrop-saturate-150 sm:flex-nowrap sm:px-6">
+        <header className="mx-auto flex max-w-5xl flex-wrap items-center justify-between gap-3 rounded-2xl border border-white/18 bg-white/[0.10] px-4 py-3 shadow-[0_8px_32px_rgba(0,0,0,0.28),inset_0_1px_0_rgba(255,255,255,0.16)] backdrop-blur-2xl backdrop-saturate-150 sm:flex-nowrap sm:px-6">
           <div className="flex items-center gap-3">
             <FinTrackLogo className="h-10 w-10 shrink-0 shadow-md shadow-indigo-500/20" />
             <div>
@@ -248,7 +248,7 @@ export function App() {
               aria-label="Live transaction preview"
               className="space-y-4 lg:col-span-5"
             >
-              <div className="rounded-2xl border border-white/12 bg-white/[0.06] p-5 shadow-[0_8px_32px_rgba(0,0,0,0.4),inset_0_1px_0_rgba(255,255,255,0.12)] backdrop-blur-2xl backdrop-saturate-150 sm:p-6">
+              <div className="rounded-2xl border border-white/18 bg-white/[0.10] p-5 shadow-[0_8px_32px_rgba(0,0,0,0.25),inset_0_1px_0_rgba(255,255,255,0.16)] backdrop-blur-2xl backdrop-saturate-150 sm:p-6">
                 <div className="flex items-center justify-between">
                   <h3 className="text-sm font-semibold text-white">Live Preview</h3>
                   <span className="rounded-full border border-indigo-400/30 bg-indigo-500/15 px-2 py-0.5 text-[10px] font-medium text-indigo-300">
@@ -318,8 +318,8 @@ export function App() {
         )}
       </main>
 
-      {/* Dark Glass Footer */}
-      <footer className="relative border-t border-white/10 bg-white/[0.03] backdrop-blur-2xl">
+      {/* Glass Footer */}
+      <footer className="relative border-t border-white/15 bg-white/[0.06] backdrop-blur-2xl">
         <div className="mx-auto flex max-w-5xl items-center justify-center px-3.5 py-4 text-xs text-slate-400 sm:px-6">
           <p className="font-medium text-slate-400">
             &copy; {new Date().getFullYear()} FinTrack &middot; Personal Expense Ledger
