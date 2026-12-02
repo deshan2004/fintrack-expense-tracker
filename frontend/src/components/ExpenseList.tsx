@@ -100,7 +100,7 @@ export function ExpenseList({
     return (
       <section
         aria-label="Expense list loading"
-        className="rounded-2xl border border-white/60 bg-white/35 p-5 shadow-[0_8px_32px_rgba(31,38,135,0.08),inset_0_1px_0_rgba(255,255,255,0.8)] backdrop-blur-2xl backdrop-saturate-150 sm:p-6"
+        className="rounded-2xl border border-white/70 bg-white/65 p-5 shadow-[0_8px_32px_rgba(31,38,135,0.10),inset_0_1px_0_rgba(255,255,255,0.85)] backdrop-blur-2xl backdrop-saturate-150 sm:p-6"
       >
         <div className="mb-5 h-5 w-36 animate-pulse rounded bg-slate-200" />
         <div className="space-y-4">
@@ -124,7 +124,7 @@ export function ExpenseList({
   return (
     <section
       aria-label="Recent expenses"
-      className="rounded-2xl border border-white/60 bg-white/35 p-5 shadow-[0_8px_32px_rgba(31,38,135,0.08),inset_0_1px_0_rgba(255,255,255,0.8)] backdrop-blur-2xl backdrop-saturate-150 sm:p-6"
+      className="rounded-2xl border border-white/70 bg-white/65 p-5 shadow-[0_8px_32px_rgba(31,38,135,0.10),inset_0_1px_0_rgba(255,255,255,0.85)] backdrop-blur-2xl backdrop-saturate-150 sm:p-6"
     >
       <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
         <div className="flex items-baseline gap-2">

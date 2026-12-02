@@ -79,7 +79,7 @@ export function ExpenseForm({ onSubmit, isSubmitting }: ExpenseFormProps) {
   return (
     <section
       aria-label="Add expense"
-      className="rounded-2xl border border-white/60 bg-white/35 p-5 shadow-[0_8px_32px_rgba(31,38,135,0.08),inset_0_1px_0_rgba(255,255,255,0.8)] backdrop-blur-2xl backdrop-saturate-150 sm:p-6"
+      className="rounded-2xl border border-white/70 bg-white/65 p-5 shadow-[0_8px_32px_rgba(31,38,135,0.10),inset_0_1px_0_rgba(255,255,255,0.85)] backdrop-blur-2xl backdrop-saturate-150 sm:p-6"
     >
       <h2 className="text-base font-semibold text-slate-900">Add expense</h2>
       <p className="mt-0.5 text-sm text-slate-500">Record a new transaction.</p>

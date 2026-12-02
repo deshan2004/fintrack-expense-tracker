@@ -47,7 +47,7 @@ export function ExpenseSummary({
   return (
     <section
       aria-label="Expense summary"
-      className="rounded-2xl border border-white/60 bg-white/35 p-5 shadow-[0_8px_32px_rgba(31,38,135,0.08),inset_0_1px_0_rgba(255,255,255,0.8)] backdrop-blur-2xl backdrop-saturate-150 sm:p-6"
+      className="rounded-2xl border border-white/70 bg-white/65 p-5 shadow-[0_8px_32px_rgba(31,38,135,0.10),inset_0_1px_0_rgba(255,255,255,0.85)] backdrop-blur-2xl backdrop-saturate-150 sm:p-6"
     >
       <div className="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
         <div>
