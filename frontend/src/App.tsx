@@ -1,5 +1,13 @@
 import { useCallback, useEffect, useState } from 'react';
-import { AlertCircle, CheckCircle2, RefreshCw, X } from 'lucide-react';
+import {
+  AlertCircle,
+  ArrowLeft,
+  CheckCircle2,
+  LayoutDashboard,
+  Plus,
+  RefreshCw,
+  X,
+} from 'lucide-react';
 import { ExpenseForm } from './components/ExpenseForm';
 import { ExpenseList } from './components/ExpenseList';
 import { ExpenseSummary } from './components/ExpenseSummary';
@@ -13,7 +21,10 @@ interface Toast {
   message: string;
 }
 
+type ActivePage = 'dashboard' | 'add';
+
 export function App() {
+  const [activePage, setActivePage] = useState<ActivePage>('dashboard');
   const [expenses, setExpenses] = useState<Expense[]>([]);
   const [isLoading, setIsLoading] = useState(true);
   const [isSubmitting, setIsSubmitting] = useState(false);
@@ -83,6 +94,7 @@ export function App() {
       const created = await createExpense(payload);
       setExpenses((prev) => [created, ...prev]);
       setConnectionError(null);
+      setActivePage('dashboard');
       showToast('success', 'Expense added successfully.');
       return true;
     } catch (error) {
@@ -124,7 +136,7 @@ export function App() {
 
       {/* Top Floating Dark Glass Header */}
       <div className="sticky top-0 z-30 px-3.5 pt-3.5 sm:px-6 sm:pt-5">
-        <header className="mx-auto flex max-w-5xl items-center justify-between gap-3 rounded-2xl border border-white/12 bg-white/[0.06] px-4 py-3 shadow-[0_8px_32px_rgba(0,0,0,0.45),inset_0_1px_0_rgba(255,255,255,0.12)] backdrop-blur-2xl backdrop-saturate-150 sm:px-6">
+        <header className="mx-auto flex max-w-5xl flex-wrap items-center justify-between gap-3 rounded-2xl border border-white/12 bg-white/[0.06] px-4 py-3 shadow-[0_8px_32px_rgba(0,0,0,0.45),inset_0_1px_0_rgba(255,255,255,0.12)] backdrop-blur-2xl backdrop-saturate-150 sm:flex-nowrap sm:px-6">
           <div className="flex items-center gap-3">
             <FinTrackLogo className="h-10 w-10 shrink-0 shadow-md shadow-indigo-500/20" />
             <div>
@@ -137,21 +149,55 @@ export function App() {
             </div>
           </div>
 
-          <span
-            className={`inline-flex items-center gap-1.5 rounded-full border px-3 py-1 text-xs font-medium backdrop-blur-md ${
-              connectionError
-                ? 'border-red-400/30 bg-red-500/15 text-red-300'
-                : 'border-emerald-400/30 bg-emerald-500/15 text-emerald-300'
-            }`}
-          >
+          <div className="flex w-full items-center justify-between gap-2 sm:w-auto sm:justify-end">
+            <nav
+              aria-label="Primary navigation"
+              className="inline-flex items-center gap-1 rounded-xl border border-white/12 bg-white/[0.05] p-1 backdrop-blur-md"
+            >
+              <button
+                type="button"
+                onClick={() => setActivePage('dashboard')}
+                aria-current={activePage === 'dashboard' ? 'page' : undefined}
+                className={`inline-flex items-center gap-1.5 rounded-lg px-3 py-1.5 text-xs font-medium transition-all duration-150 focus:ring-2 focus:ring-indigo-400 focus:outline-none ${
+                  activePage === 'dashboard'
+                    ? 'bg-white/15 text-white shadow-xs'
+                    : 'text-slate-400 hover:text-white'
+                }`}
+              >
+                <LayoutDashboard className="h-3.5 w-3.5" aria-hidden="true" />
+                <span>Dashboard</span>
+              </button>
+              <button
+                type="button"
+                onClick={() => setActivePage('add')}
+                aria-current={activePage === 'add' ? 'page' : undefined}
+                className={`inline-flex items-center gap-1.5 rounded-lg px-3 py-1.5 text-xs font-medium transition-all duration-150 focus:ring-2 focus:ring-indigo-400 focus:outline-none ${
+                  activePage === 'add'
+                    ? 'bg-gradient-to-r from-indigo-500/90 to-violet-600/90 text-white shadow-sm shadow-indigo-500/25'
+                    : 'text-slate-300 hover:bg-white/[0.08] hover:text-white'
+                }`}
+              >
+                <Plus className="h-3.5 w-3.5" aria-hidden="true" />
+                <span>Add Expense</span>
+              </button>
+            </nav>
+
             <span
-              className={`h-1.5 w-1.5 rounded-full ${
-                connectionError ? 'bg-red-400' : 'bg-emerald-400'
+              className={`inline-flex items-center gap-1.5 rounded-full border px-3 py-1 text-xs font-medium backdrop-blur-md ${
+                connectionError
+                  ? 'border-red-400/30 bg-red-500/15 text-red-300'
+                  : 'border-emerald-400/30 bg-emerald-500/15 text-emerald-300'
               }`}
-              aria-hidden="true"
-            />
-            <span>{connectionError ? 'Offline' : 'Synced'}</span>
-          </span>
+            >
+              <span
+                className={`h-1.5 w-1.5 rounded-full ${
+                  connectionError ? 'bg-red-400' : 'bg-emerald-400'
+                }`}
+                aria-hidden="true"
+              />
+              <span>{connectionError ? 'Offline' : 'Synced'}</span>
+            </span>
+          </div>
         </header>
       </div>
 
@@ -182,18 +228,15 @@ export function App() {
           </div>
         )}
 
-        <ExpenseSummary
-          expenses={expenses}
-          isLoading={isLoading}
-          selectedCategory={selectedCategory}
-          onSelectCategory={setSelectedCategory}
-        />
+        {activePage === 'dashboard' ? (
+          <>
+            <ExpenseSummary
+              expenses={expenses}
+              isLoading={isLoading}
+              selectedCategory={selectedCategory}
+              onSelectCategory={setSelectedCategory}
+            />
 
-        <div className="grid grid-cols-1 gap-6 lg:grid-cols-12 lg:items-start">
-          <div className="lg:col-span-5">
-            <ExpenseForm onSubmit={handleCreateExpense} isSubmitting={isSubmitting} />
-          </div>
-          <div className="lg:col-span-7">
             <ExpenseList
               expenses={expenses}
               isLoading={isLoading}
@@ -202,8 +245,21 @@ export function App() {
               selectedCategory={selectedCategory}
               onSelectCategory={setSelectedCategory}
             />
+          </>
+        ) : (
+          <div className="mx-auto max-w-lg space-y-4">
+            <button
+              type="button"
+              onClick={() => setActivePage('dashboard')}
+              className="inline-flex items-center gap-1.5 rounded-xl border border-white/12 bg-white/[0.06] px-3 py-1.5 text-xs font-medium text-slate-300 backdrop-blur-md transition-colors hover:bg-white/[0.12] hover:text-white focus:ring-2 focus:ring-indigo-400 focus:outline-none"
+            >
+              <ArrowLeft className="h-3.5 w-3.5" aria-hidden="true" />
+              <span>Back to Dashboard</span>
+            </button>
+
+            <ExpenseForm onSubmit={handleCreateExpense} isSubmitting={isSubmitting} />
           </div>
-        </div>
+        )}
       </main>
 
       {/* Dark Glass Footer */}
