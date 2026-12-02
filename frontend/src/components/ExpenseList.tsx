@@ -224,7 +224,7 @@ export function ExpenseList({
           )}
         </div>
       ) : (
-        <ul className="mt-4 divide-y divide-white/10">
+        <ul className="glass-scroll mt-4 max-h-[360px] divide-y divide-white/10 overflow-y-auto pr-1 sm:max-h-[420px]">
           {filteredExpenses.map((expense) => {
             const isDeleting = deletingId === expense.id;
             const isConfirming = confirmingId === expense.id;
@@ -233,7 +233,7 @@ export function ExpenseList({
             return (
               <li
                 key={expense.id}
-                className="group -mx-2 flex items-center justify-between gap-2.5 rounded-xl px-2 py-3 transition-all duration-150 hover:bg-white/[0.06] sm:gap-3"
+                className="group flex items-center justify-between gap-2.5 rounded-xl px-2 py-3 transition-all duration-150 hover:bg-white/[0.06] sm:gap-3"
               >
                 <div className="flex min-w-0 items-center gap-3.5">
                   <div
